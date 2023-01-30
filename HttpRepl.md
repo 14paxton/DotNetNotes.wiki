@@ -13,7 +13,7 @@ httprepl http://localhost:5001
 ```
                  
 > list and select controllers
->> ls , cd
+>> ```ls , cd```
 
 > post
 >>
