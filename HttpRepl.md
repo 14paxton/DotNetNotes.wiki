@@ -1,0 +1,20 @@
+# [HttpRepl](https://learn.microsoft.com/en-us/aspnet/core/web-api/http-repl/?view=aspnetcore-7.0&tabs=windows)
+- setup
+```bash
+#install
+ dotnet tool install;
+
+#set path to tools
+export PATH="$PATH:/Users/bp/.dotnet/tools";
+
+#test web api
+httprepl http://localhost:5001 
+```
+                 
+- list and select controllers
+ls , cd
+
+- post
+```bash
+post -c "{"name":"Hawaii", "isGlutenFree":false}"
+```
