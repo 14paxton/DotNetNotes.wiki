@@ -1,7 +1,8 @@
 # [HttpRepl](https://learn.microsoft.com/en-us/aspnet/core/web-api/http-repl/?view=aspnetcore-7.0&tabs=windows)
 - setup
 
->> ```bash
+>> 
+```bash
 #install
  dotnet tool install;
 
