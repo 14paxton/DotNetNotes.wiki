@@ -1,4 +1,11 @@
-# VisualStudio
+# Console
+## Package Manager (Nuget)
+    > Port packages from one project to another
+```bash
+Get-Package -ProjectName 'SourceProject\LogicalPath\Source.Project.Name' | ForEach-Object { Install-Package -Id $_.Id -Version $_.Versions -Projectname 'TargetProject\LogicalPath\Target.Project.Name' }
+```
+***
+
 ## Code Formatters
 ### Native VS options
 - [change formatting in vs  settings](https://learn.microsoft.com/en-us/visualstudio/ide/reference/options-text-editor-csharp-formatting?view=vs-2022#formatting-general-page)
