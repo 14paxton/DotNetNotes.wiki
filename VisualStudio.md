@@ -1,9 +1,11 @@
 # Console
 ## Package Manager (Nuget)
-    > Port packages from one project to another
+- Port packages from one project to another
 ```bash
 Get-Package -ProjectName 'SourceProject\LogicalPath\Source.Project.Name' | ForEach-Object { Install-Package -Id $_.Id -Version $_.Versions -Projectname 'TargetProject\LogicalPath\Target.Project.Name' }
 ```
+
+
 ***
 
 ## Code Formatters
