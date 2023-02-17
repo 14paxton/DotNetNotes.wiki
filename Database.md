@@ -21,16 +21,17 @@ class Program
         BigInteger bigInt = new BigInteger(g.ToByteArray());                       
     }
 }
-
+```
 ---
 
 ```csharp
 Guid = Guid.NewGuid()
 ```
+
+---
+
 ```csharp
 var id64Generator = new Id64Generator();
-
-// ...
 
 public string generateID(string sourceUrl)
 {
