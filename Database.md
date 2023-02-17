@@ -22,6 +22,8 @@ class Program
     }
 }
 
+---
+
 ```csharp
 Guid = Guid.NewGuid()
 ```
@@ -44,6 +46,9 @@ var id64Generator = new Id64Generator(1);
 // ... node 10
 var id64Generator = new Id64Generator(10);
 ```
+
+---
+
 ```csharp
 internal static class CorrelationIdGenerator
 {
@@ -80,6 +85,7 @@ internal static class CorrelationIdGenerator
     }
 }
 ```
+---
 
 # Type Comparisons
 <table cellspacing="1" cellpadding="7" width="548" border="1">
