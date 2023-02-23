@@ -1,5 +1,6 @@
 # Create Unique Ids
 [library](https://github.com/RobThree/IdGen)
+[generators](https://github.com/pbolduc/FlakeGen/tree/master/src/FlakeGen)
 
 ---
 > GUID is 128 bit (16 bytes) data. To convert GUID to integer without data loss, we cannot use Int32 or Int64.
