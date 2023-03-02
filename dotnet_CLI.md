@@ -23,6 +23,9 @@ winget install Microsoft.DotNet.SDK.6
 choco upgrade dotnet-sdk
 
 ```
+
+- [Self Updating Plans](https://github.com/dotnet/sdk/issues/23700)
+- [Chocolatey .Net Packages](https://community.chocolatey.org/packages/dotnet-sdk/)
 ***
 
 ### [Update](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-update)
