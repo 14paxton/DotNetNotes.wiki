@@ -6,7 +6,10 @@
 ### Upgrade CLI templates
 - Checking for Updates
    > Checks if there are updates available for the template packs that are currently installed. Available since .NET Core 3.0 SDK.
-            ```dotnet new --update-check```
+            
+      ```
+       dotnet new --update-check
+      ```
 
 
 - Applying Updates
