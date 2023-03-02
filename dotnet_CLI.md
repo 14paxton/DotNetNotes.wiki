@@ -1,7 +1,30 @@
 
-# - [Docs](https://learn.microsoft.com/en-us/dotnet/core/tools/)
+# [Docs](https://learn.microsoft.com/en-us/dotnet/core/tools/)
  ***
 ## [Install Scripts](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-install-script)
+```
+# Windows PowerShell
+Invoke-WebRequest -Uri https://dot.net/v1/dotnet-install.ps1 -OutFile "$env:temp/dotnet-install.ps1"; powershell -executionpolicy bypass "$env:temp/dotnet-install.ps1"
+
+# PowerShell Core
+Invoke-WebRequest -Uri https://dot.net/v1/dotnet-install.ps1 -OutFile "$env:temp/dotnet-install.ps1"; pwsh "$env:temp/dotnet-install.ps1"
+
+# Shell
+wget https://dot.net/v1/dotnet-install.sh && chmod +x ./dotnet-install.sh && sudo ./dotnet-install.sh
+
+# Apt
+sudo apt update
+sudo apt install dotnet6
+
+# WinGet
+winget install Microsoft.DotNet.SDK.6
+
+# Chocolatey
+choco upgrade dotnet-sdk
+
+```
+***
+
 ### [Update](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-update)
 ### Upgrade CLI templates
 - Checking for Updates
