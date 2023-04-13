@@ -1,3 +1,24 @@
+# [Shortcuts](https://learn.microsoft.com/en-us/visualstudio/ide/finding-and-replacing-text?view=vs-2022#multi-caret-selection)
+
+* <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + click : Add a secondary caret
+* <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + double-click : Add a secondary word selection
+* <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + click + drag : Add a secondary selection
+* <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>.</kbd> : Add the next matching text as a selection
+* <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>;</kbd> : Add all matching text as selections
+* <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>,</kbd> : Remove last selected occurrence
+* <kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>/</kbd> : Skip next matching occurrence
+* <kbd>Alt</kbd> + click : Add a box selection
+* <kbd>Esc</kbd> or click : Clear all selections
+
+Some of those commands are also available in the `Edit` menu:
+
+![Multiple Carets Menu][2]
+
+  [1]: https://learn.microsoft.com/en-us/visualstudio/ide/finding-and-replacing-text#multi-caret-selection
+  [2]: https://i.stack.imgur.com/J1WkX.png
+  [3]: https://i.stack.imgur.com/OlNMI.png
+
+
 # Console
 ## Package Manager (Nuget)
 - Port packages from one project to another
