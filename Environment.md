@@ -35,6 +35,36 @@ or
 </appSettings>
 ```
 
+# C#
+```csharp
+public class EnvironmentService
+    {
 
+        string GetAppSettingValue(string key)
+        {
+            return ConfigurationManager.AppSettings[key];
+        }
+
+        public bool SetEnvironmentVariableFromAppSetting(string envVariableName)
+        {
+            var envSet = !string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable(envVariableName));
+
+            if (!envSet)
+            {
+                var envValue = GetAppSettingValue(envVariableName);
+                envSet = !string.IsNullOrWhiteSpace(envValue);
+
+                if (envSet)
+                {
+                    Environment.SetEnvironmentVariable(envVariableName, envValue);
+                    return envSet;
+                }
+            }
+
+            return envSet;
+        }
+
+    }
+```
 
 
