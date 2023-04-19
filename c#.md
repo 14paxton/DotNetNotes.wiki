@@ -1,5 +1,7 @@
 # Quick tips
+
 # Create Unique Ids
+
 [library](https://github.com/RobThree/IdGen)
 [generators](https://github.com/pbolduc/FlakeGen/tree/master/src/FlakeGen)
 
@@ -7,6 +9,7 @@
 > GUID is 128 bit (16 bytes) data. To convert GUID to integer without data loss, we cannot use Int32 or Int64.
 
 > .NET 4.0 introduced BigInteger struct which is 128 bit integer. And GUID can be easily converted to BigInteger as follows.
+
 ```csharp
 using System;
 using System.Numerics;
@@ -24,6 +27,7 @@ class Program
     }
 }
 ```
+
 ---
 
 ```csharp
@@ -88,4 +92,68 @@ internal static class CorrelationIdGenerator
     }
 }
 ```
----
+
+***
+
+# Stream
+
+```csharp
+using System;
+using System.Threading.Tasks;
+using System.Windows;
+using System.IO;
+
+namespace WpfApplication
+{
+    public partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+        }
+
+        private async void Button_Click(object sender, RoutedEventArgs e)
+        {
+            string StartDirectory = @"c:\Users\exampleuser\start";
+            string EndDirectory = @"c:\Users\exampleuser\end";
+
+            foreach (string filename in Directory.EnumerateFiles(StartDirectory))
+            {
+                using (FileStream SourceStream = File.Open(filename, FileMode.Open))
+                {
+                    using (FileStream DestinationStream = File.Create(EndDirectory + filename.Substring(filename.LastIndexOf('\\'))))
+                    {
+                        await SourceStream.CopyToAsync(DestinationStream);
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+# Text Writer
+
+```csharp
+using System.IO;
+
+namespace ConsoleApplication
+{
+    class Program4
+    {
+        static void Main()
+        {
+            WriteCharacters();
+        }
+
+        static async void WriteCharacters()
+        {
+            using (StreamWriter writer = File.CreateText("newfile.txt"))
+            {
+                await writer.WriteLineAsync("First line of example");
+                await writer.WriteLineAsync("and second line");
+            }
+        }
+    }
+}
+```
