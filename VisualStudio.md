@@ -28,7 +28,9 @@ Get-Package -ProjectName 'SourceProject\LogicalPath\Source.Project.Name' | ForEa
 
 
 ***
-
+# Extentions
+## Useful
+- [Keep History of file changes](https://marketplace.visualstudio.com/items?itemName=KenCross.VSHistory2022)
 ## Code Formatters
 ### Native VS options
 - [change formatting in vs  settings](https://learn.microsoft.com/en-us/visualstudio/ide/reference/options-text-editor-csharp-formatting?view=vs-2022#formatting-general-page)
