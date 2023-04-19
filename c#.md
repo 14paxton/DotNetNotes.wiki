@@ -132,6 +132,8 @@ namespace WpfApplication
 }
 ```
 
+ ***
+
 # Text Writer
 
 ```csharp
