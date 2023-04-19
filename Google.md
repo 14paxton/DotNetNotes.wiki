@@ -1,13 +1,19 @@
 # Client Libraries
+
 # [API ExplorerV3](https://developers.google.com/apis-explorer/#p/dialogflow/v3/)
+
 ## [.Net client Library](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest)
 
 ***
 
 ## [REST API Client Library](https://developers.google.com/api-client-library/dotnet/apis)
+
 ### DialogFlowCXV3
+
 #### WebhookRequest
+
 ##### JSON Example
+
 ```json
 {
   "detectIntentResponseId": "ffd03c89-b8c3-4d43-99ac-a31f5cc3e761",
@@ -24,7 +30,9 @@
   "languageCode": "en"
 }
 ```
+
 ###### JSON With types for Protobuf
+
 ```json
 {
   "detectIntentResponseId": "e8379fe3-5090-44be-8df4-a064b5ebb3dc",
@@ -67,7 +75,9 @@
 ***
 
 #### WebhookResponse
+
 ##### JSON Example
+
 ```json
 {
    "fulfillmentResponse": {
@@ -102,37 +112,50 @@ GoogleCloudDialogflowCxV3WebhookResponse response = new GoogleCloudDialogflowCxV
                             Parameters = new Dictionary <string, object>()
                         }
                 };
-```                
+```
 
 ***
 
 ## [DialogFlowV3 Namespace](https://googleapis.dev/dotnet/Google.Apis.Dialogflow.v3/latest/api/Google.Apis.Dialogflow.v3.html)
-# [Google.Protobuf.WellKnownTypes](https://protobuf.dev/reference/protobuf/google.protobuf/#value)
-## [API Docs](https://protobuf.dev/reference/csharp/api-docs/)
-## [GIT Protocol Buffers](https://github.com/protocolbuffers/protobuf/blob/main/README.md)
-## [Protobuf Reference](https://cloud.google.com/dotnet/docs/reference/help/protobuf)
-## [Namespace Google.Protobuf.WellKnownTypes (3.15.8)](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.WellKnownTypes)
-- parsing a variable into googles protobuf Value object
-```csharp
-string key   = fieldObject.GetProperty("name").GetString()?.Trim().ToLower().Replace(oldValue: " ", newValue: "-");
-                            Value  value = Value.ForString(fieldObject.GetProperty("value").GetString());
 
-                            if(!string.IsNullOrEmpty(key)) {
-                                response.SessionInfo.Parameters.Add(key: key, value: value);
-                            }
-```
+# [Google.Protobuf.WellKnownTypes](https://protobuf.dev/reference/protobuf/google.protobuf/#value)
+
+## [API Docs](https://protobuf.dev/reference/csharp/api-docs/)
+
+## [GIT Protocol Buffers](https://github.com/protocolbuffers/protobuf/blob/main/README.md)
+
+## [Protobuf Reference](https://cloud.google.com/dotnet/docs/reference/help/protobuf)
+
+## [Namespace Google.Protobuf.WellKnownTypes (3.15.8)](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.WellKnownTypes)
+
+- parsing a variable into googles protobuf Value object
+
+    ```csharp
+        string key = fieldObject
+                          .GetProperty("name")
+                          .GetString()?.Trim().ToLower()
+                          .Replace(oldValue: " ", newValue: "-");
+
+         Value  value = Value.ForString(fieldObject.GetProperty("value").GetString());
+
+        if(!string.IsNullOrEmpty(key)) {
+          response.SessionInfo.Parameters.Add(key: key, value: value);
+        }
+    ```
 
 - deserialize into object
-```csharp
-// this works
-var testMessage = <some method to create TestMessage object using the generated TestMessage class>
-var tmBytes = testMessage.ToByteArray();
-var deserializedTestMessage = TestMessage.Parser.ParseFrom(tmBytes);
 
- // this works - json below
- JsonFormatter jsf = new JsonFormatter(new JsonFormatter.Settings(true));
- string jsonString = jsf.Format(testMessage);
- ```
+    ```csharp
+      // this works
+      var testMessage = <some method to create TestMessage object using the generated TestMessage class>
+      var tmBytes = testMessage.ToByteArray();
+      var deserializedTestMessage = TestMessage.Parser.ParseFrom(tmBytes);
+
+       // this works - json below
+       JsonFormatter jsf = new JsonFormatter(new JsonFormatter.Settings(true));
+       string jsonString = jsf.Format(testMessage);
+    ```
+
 ```csharp
      WebhookRequest deserializedTestMessageFromJson = JsonParser.Default.Parse <WebhookRequest>(json.ToString());
 ```
