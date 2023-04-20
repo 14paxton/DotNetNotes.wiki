@@ -127,8 +127,6 @@ WebhookResponse response = new WebhookResponse
 
 ***
 
-## [DialogFlowV3 Namespace](https://googleapis.dev/dotnet/Google.Apis.Dialogflow.v3/latest/api/Google.Apis.Dialogflow.v3.html)
-
 # [Google.Protobuf.WellKnownTypes](https://protobuf.dev/reference/protobuf/google.protobuf/#value)
 
 ## [API Docs](https://protobuf.dev/reference/csharp/api-docs/)
