@@ -12,6 +12,31 @@
 
 #### WebhookRequest
 
+- instantiate with api library
+
+```csharp
+GoogleCloudDialogflowCxV3WebhookResponse response = new GoogleCloudDialogflowCxV3WebhookResponse
+                {
+                    FulfillmentResponse = new GoogleCloudDialogflowCxV3WebhookResponseFulfillmentResponse
+                        {
+                            Messages = new List <GoogleCloudDialogflowCxV3ResponseMessage>()
+                        },
+                    SessionInfo = new GoogleCloudDialogflowCxV3SessionInfo
+                        {
+                            Parameters = new Dictionary <string, object>()
+                        }
+                };
+```
+
+- instantiate with c# client library
+
+```csharp
+WebhookResponse response = new WebhookResponse
+        {
+            FulfillmentResponse = new WebhookResponse.Types.FulfillmentResponse()
+        };
+```
+
 ##### JSON Example
 
 ```json
@@ -98,20 +123,6 @@
    "targetPage": null,
    "ETag": null
 }
-```
-
-```csharp
-GoogleCloudDialogflowCxV3WebhookResponse response = new GoogleCloudDialogflowCxV3WebhookResponse
-                {
-                    FulfillmentResponse = new GoogleCloudDialogflowCxV3WebhookResponseFulfillmentResponse
-                        {
-                            Messages = new List <GoogleCloudDialogflowCxV3ResponseMessage>()
-                        },
-                    SessionInfo = new GoogleCloudDialogflowCxV3SessionInfo
-                        {
-                            Parameters = new Dictionary <string, object>()
-                        }
-                };
 ```
 
 ***
