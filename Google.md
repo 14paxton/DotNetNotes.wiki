@@ -73,6 +73,68 @@
 
 #### [WebhookRequest](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.WebhookRequest#Google_Cloud_Dialogflow_Cx_V3_WebhookRequest__ctor)
 
+- Get WebhookRequest , From DialogFlowCX request call
+
+  - .Net Core 6
+  
+     ```csharp
+       public async Task HandleAsync(HttpContext context){
+           HttpRequest httpRequest = context.Request;
+           HttpResponse httpResponse = context.Response;
+
+           using TextReader reader = new StreamReader(httpRequest.Body);
+           string text = await reader.ReadToEndAsync();
+
+           JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
+           JsonParser          jParser        = new (parserSettings);
+           WebhookRequest      webhookRequest = jParser.Parse <WebhookRequest>(text);
+           SessionInfo         sessionInfo    = webhookRequest.SessionInfo;
+           string              tag            = webhookRequest.FulfillmentInfo.Tag;
+           sessionInfo.Parameters.TryGetValue(key: "name", value: out var nameParameterValue);
+
+           ...
+
+           JsonFormatter formatter = new JsonFormatter(new JsonFormatter.Settings(true));
+
+
+           httpResponse.ContentType = "application/json; charset=UTF-8";
+           httpResponse.Headers.Append(key: "Access-Control-Allow-Methods", value: "GET");
+           httpResponse.Headers.Append(key: "Access-Control-Allow-Headers", value: "Content-Type");
+
+           // await httpResponse.WriteAsync(response.ToString());
+           await httpResponse.WriteAsync(formatter.Format(response));
+           await httpResponse.Body.FlushAsync();
+       }
+     ```
+
+  - .Net Framework 4.8
+
+     ```csharp
+      public async Task<IHttpActionResult> Post(object sender)
+           {
+                HttpRequest httpRequest = HttpContext.Current.Request;
+               TextReader reader = new StreamReader(httpRequest.InputStream);
+               string text = await reader.ReadToEndAsync();
+    
+               _log.Info($"http request body- WebhookRequest : {text}");
+    
+               JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
+               JsonParser jParser = new JsonParser(parserSettings);
+               WebhookRequest webhookRequest = jParser.Parse<WebhookRequest>(text);
+               SessionInfo sessionInfo = webhookRequest.SessionInfo;
+               string tag = webhookRequest.FulfillmentInfo.Tag;
+               sessionInfo.Parameters.TryGetValue(key: "name", value: out Value nameParameterValue);
+    
+               ...
+    
+               return Json(JsonConvert.DeserializeObject(response.ToString()));
+           }
+     ```
+
+***
+
+#### [WebhookResponse](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.WebhookResponse)
+
 - ```using Google.Apis.Dialogflow.v3.Data```
 
 ```csharp
