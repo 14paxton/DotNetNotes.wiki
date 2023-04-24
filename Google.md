@@ -131,35 +131,6 @@
            }
      ```
 
-***
-
-#### [WebhookResponse](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.WebhookResponse)
-
-- ```using Google.Apis.Dialogflow.v3.Data```
-
-```csharp
-GoogleCloudDialogflowCxV3WebhookResponse response = new GoogleCloudDialogflowCxV3WebhookResponse
-                {
-                    FulfillmentResponse = new GoogleCloudDialogflowCxV3WebhookResponseFulfillmentResponse
-                        {
-                            Messages = new List <GoogleCloudDialogflowCxV3ResponseMessage>()
-                        },
-                    SessionInfo = new GoogleCloudDialogflowCxV3SessionInfo
-                        {
-                            Parameters = new Dictionary <string, object>()
-                        }
-                };
-```
-
-- using ``` Google.Cloud.Dialogflow.Cx.V3 ```
-
-```csharp
-WebhookResponse response = new WebhookResponse
-        {
-            FulfillmentResponse = new WebhookResponse.Types.FulfillmentResponse()
-        };
-```
-
 ##### JSON Example
 
 ```json
@@ -222,7 +193,34 @@ WebhookResponse response = new WebhookResponse
 
 ***
 
-#### WebhookResponse
+#### [WebhookResponse](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.WebhookResponse)
+
+- ```using Google.Apis.Dialogflow.v3.Data```
+
+```csharp
+GoogleCloudDialogflowCxV3WebhookResponse response = new GoogleCloudDialogflowCxV3WebhookResponse
+                {
+                    FulfillmentResponse = new GoogleCloudDialogflowCxV3WebhookResponseFulfillmentResponse
+                        {
+                            Messages = new List <GoogleCloudDialogflowCxV3ResponseMessage>()
+                        },
+                    SessionInfo = new GoogleCloudDialogflowCxV3SessionInfo
+                        {
+                            Parameters = new Dictionary <string, object>()
+                        }
+                };
+```
+
+- using ``` Google.Cloud.Dialogflow.Cx.V3 ```
+
+```csharp
+WebhookResponse response = new WebhookResponse
+        {
+            FulfillmentResponse = new WebhookResponse.Types.FulfillmentResponse()
+        };
+```
+
+***
 
 ##### JSON Example
 
