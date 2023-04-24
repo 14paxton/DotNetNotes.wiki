@@ -129,17 +129,19 @@ WebhookResponse response = new WebhookResponse
 
 # [Google.Protobuf.WellKnownTypes](https://protobuf.dev/reference/protobuf/google.protobuf/#value)
 
-## [API Docs](https://protobuf.dev/reference/csharp/api-docs/)
+___
 
-## [GIT Protocol Buffers](https://github.com/protocolbuffers/protobuf/blob/main/README.md)
+## - [API Docs](https://protobuf.dev/reference/csharp/api-docs/)
 
-## [Protobuf Reference](https://cloud.google.com/dotnet/docs/reference/help/protobuf)
+## - [GIT Protocol Buffers](https://github.com/protocolbuffers/protobuf/blob/main/README.md)
 
-## [Namespace Google.Protobuf.WellKnownTypes (3.15.8)](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.WellKnownTypes)
+## - [Protobuf Reference](https://cloud.google.com/dotnet/docs/reference/help/protobuf)
+
+## - [Namespace Google.Protobuf.WellKnownTypes (3.15.8)](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.WellKnownTypes)
 
 - parsing a variable into googles protobuf Value object
 
-    ```csharp
+     ```csharp
         string key = fieldObject
                           .GetProperty("name")
                           .GetString()?.Trim().ToLower()
@@ -150,21 +152,25 @@ WebhookResponse response = new WebhookResponse
         if(!string.IsNullOrEmpty(key)) {
           response.SessionInfo.Parameters.Add(key: key, value: value);
         }
-    ```
+     ```
 
 - deserialize into object
 
+  - [JsonFormatter](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.JsonFormatter)
+  
     ```csharp
-      // this works
-      var testMessage = <some method to create TestMessage object using the generated TestMessage class>
-      var tmBytes = testMessage.ToByteArray();
-      var deserializedTestMessage = TestMessage.Parser.ParseFrom(tmBytes);
+       using Google.Protobuf.JsonFormatter;
 
-       // this works - json below
-       JsonFormatter jsf = new JsonFormatter(new JsonFormatter.Settings(true));
-       string jsonString = jsf.Format(testMessage);
+      JsonFormatter formatter = new JsonFormatter(new JsonFormatter.Settings(true));
+       string jsonString = formatter.Format(testMessage);
     ```
 
-```csharp
-     WebhookRequest deserializedTestMessageFromJson = JsonParser.Default.Parse <WebhookRequest>(json.ToString());
-```
+  - [JsonParser](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.JsonParser)
+
+    ```csharp
+        using Google.Protobuf.JsonParser;
+
+            JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
+            JsonParser jParser = new JsonParser(parserSettings);
+            WebhookRequest webhookRequest = jParser.Parse<WebhookRequest>(text);
+    ```
