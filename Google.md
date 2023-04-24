@@ -8,11 +8,72 @@
 
 ## [REST API Client Library](https://developers.google.com/api-client-library/dotnet/apis)
 
-### DialogFlowCXV3
+### [DialogFlowCXV3]((<https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest>))
 
-#### WebhookRequest
+#### [Detect Intent](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.SessionsClient#Google_Cloud_Dialogflow_Cx_V3_SessionsClient_DetectIntent_Google_Cloud_Dialogflow_Cx_V3_DetectIntentRequest_Google_Api_Gax_Grpc_CallSettings_)
 
-- instantiate with api library
+- using ```Google.Apis.Dialogflow.v3.Data```
+
+  ```csharp
+  GoogleCloudDialogflowCxV3EventInput eventInput = new GoogleCloudDialogflowCxV3EventInput { Event__ = eventName };
+                GoogleCloudDialogflowCxV3DetectIntentRequest detectIntentRequestBody = new GoogleCloudDialogflowCxV3DetectIntentRequest
+                {
+                    QueryInput = new GoogleCloudDialogflowCxV3QueryInput
+                    {
+                        Event__ = eventInput,
+                        LanguageCode = "en-US"
+                    },
+                    QueryParams = new GoogleCloudDialogflowCxV3QueryParameters()
+                };
+
+
+                Dictionary<string, object> customParams = visitor
+                                                                 .GetType()
+                                                                 .GetProperties(BindingFlags.Instance | BindingFlags.Public)
+                                                                 .ToDictionary(keySelector: prop => prop.Name, elementSelector: prop => prop.GetValue(visitor, index: null));
+
+                customParams.Add("session-id", sessionId);
+                customParams.Add("session-uri", sessionUri);
+                detectIntentRequestBody.QueryParams = new GoogleCloudDialogflowCxV3QueryParameters { Parameters = customParams };
+
+                GoogleCloudDialogflowCxV3DetectIntentResponse detectIntentResponse = new DialogflowService(new BaseClientService.Initializer
+                {
+                    HttpClientInitializer = credential,
+                    ApplicationName = projectId
+                }).Projects
+                    .Locations
+                    .Agents
+                    .Sessions
+                    .DetectIntent(detectIntentRequestBody, sessionUri)
+                    .Execute();
+
+  ```
+
+  - using GoogleCloudGoogle.Cloud.DialogflowGoogle.Cloud.Dialogflow.CxV3
+  
+    ```csharp
+        // Create client
+      SessionsClient sessionsClient = SessionsClient.Create();
+      // Initialize request argument(s)
+      DetectIntentRequest request = new DetectIntentRequest
+      {
+          SessionAsSessionName = SessionName.FromProjectLocationAgentSession("[PROJECT]", "[LOCATION]", "[AGENT]", "[SESSION]"),
+          QueryParams = new QueryParameters(),
+          QueryInput = new QueryInput(),
+          OutputAudioConfig = new OutputAudioConfig(),
+      };
+      // Make the request
+      DetectIntentResponse response = sessionsClient.DetectIntent(request);
+
+      //or
+      public virtual Task<DetectIntentResponse> DetectIntentAsync(DetectIntentRequest request, CallSettings callSettings = null)
+    ```
+
+***
+
+#### [WebhookRequest](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.WebhookRequest#Google_Cloud_Dialogflow_Cx_V3_WebhookRequest__ctor)
+
+- ```using Google.Apis.Dialogflow.v3.Data```
 
 ```csharp
 GoogleCloudDialogflowCxV3WebhookResponse response = new GoogleCloudDialogflowCxV3WebhookResponse
@@ -28,7 +89,7 @@ GoogleCloudDialogflowCxV3WebhookResponse response = new GoogleCloudDialogflowCxV
                 };
 ```
 
-- instantiate with c# client library
+- using ``` Google.Cloud.Dialogflow.Cx.V3 ```
 
 ```csharp
 WebhookResponse response = new WebhookResponse
@@ -127,17 +188,25 @@ WebhookResponse response = new WebhookResponse
 
 ***
 
-# [Google.Protobuf.WellKnownTypes](https://protobuf.dev/reference/protobuf/google.protobuf/#value)
+### [Logging](https://cloud.google.com/logging/docs/reference/libraries)
 
-___
+#### [Logging Code Examples](https://cloud.google.com/logging/docs/samples?hl=en)
 
-## - [API Docs](https://protobuf.dev/reference/csharp/api-docs/)
+#### [Writing Logs](https://cloud.google.com/functions/docs/monitoring/logging)
 
-## - [GIT Protocol Buffers](https://github.com/protocolbuffers/protobuf/blob/main/README.md)
+#### [Configuring Longs](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Diagnostics.AspNetCore3/latest#configuration-1)
 
-## - [Protobuf Reference](https://cloud.google.com/dotnet/docs/reference/help/protobuf)
+***
 
-## - [Namespace Google.Protobuf.WellKnownTypes (3.15.8)](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.WellKnownTypes)
+### [Google.Protobuf.WellKnownTypes](https://protobuf.dev/reference/protobuf/google.protobuf/#value)
+
+#### - [API Docs](https://protobuf.dev/reference/csharp/api-docs/)
+
+#### - [GIT Protocol Buffers](https://github.com/protocolbuffers/protobuf/blob/main/README.md)
+
+#### - [Protobuf Reference](https://cloud.google.com/dotnet/docs/reference/help/protobuf)
+
+#### - [Namespace Google.Protobuf.WellKnownTypes (3.15.8)](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.WellKnownTypes)
 
 - parsing a variable into googles protobuf Value object
 
