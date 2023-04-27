@@ -20,7 +20,7 @@ Some of those commands are also available in the `Edit` menu:
 
 
 # Console
-## Package Manager (Nuget)
+## [Nuget](https://learn.microsoft.com/en-us/nuget/reference/ps-reference/ps-ref-get-project)
 - Port packages from one project to another
 ```powershell
 Get-Package -ProjectName 'SourceProject\LogicalPath\Source.Project.Name' | ForEach-Object { Install-Package -Id $_.Id -Version $_.Versions -Projectname 'TargetProject\LogicalPath\Target.Project.Name' }
