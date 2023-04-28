@@ -26,6 +26,18 @@ Some of those commands are also available in the `Edit` menu:
 Get-Package -ProjectName 'SourceProject\LogicalPath\Source.Project.Name' | ForEach-Object { Install-Package -Id $_.Id -Version $_.Versions -Projectname 'TargetProject\LogicalPath\Target.Project.Name' }
 ```
 
+```shell
+Get-Project -All | Add-BindingRedirect
+
+# or
+
+ Get-Project MyProject | Add-BindingRedirect
+```
+
+```shell
+Update-Package -Reinstall Antlr
+```
+
 
 ***
 # Extentions
