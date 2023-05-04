@@ -4,15 +4,15 @@
 
 ## [.Net client Library](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest)
 
-***
+---
 
 ## [REST API Client Library](https://developers.google.com/api-client-library/dotnet/apis)
 
-### [DialogFlowCXV3]((<https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest>))
+### [DialogFlowCXV3](<https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest>)
 
 #### [Detect Intent](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.SessionsClient#Google_Cloud_Dialogflow_Cx_V3_SessionsClient_DetectIntent_Google_Cloud_Dialogflow_Cx_V3_DetectIntentRequest_Google_Api_Gax_Grpc_CallSettings_)
 
-- using ```Google.Apis.Dialogflow.v3.Data```
+- using `Google.Apis.Dialogflow.v3.Data`
 
   ```csharp
   GoogleCloudDialogflowCxV3EventInput eventInput = new GoogleCloudDialogflowCxV3EventInput { Event__ = eventName };
@@ -50,7 +50,7 @@
   ```
 
   - using GoogleCloudGoogle.Cloud.DialogflowGoogle.Cloud.Dialogflow.CxV3
-  
+
     ```csharp
         // Create client
       SessionsClient sessionsClient = SessionsClient.Create();
@@ -69,67 +69,67 @@
       public virtual Task<DetectIntentResponse> DetectIntentAsync(DetectIntentRequest request, CallSettings callSettings = null)
     ```
 
-***
+---
 
 #### [WebhookRequest](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.WebhookRequest#Google_Cloud_Dialogflow_Cx_V3_WebhookRequest__ctor)
 
 - Get WebhookRequest , From DialogFlowCX request call
 
   - .Net Core 6
-  
-     ```csharp
-       public async Task HandleAsync(HttpContext context){
-           HttpRequest httpRequest = context.Request;
-           HttpResponse httpResponse = context.Response;
 
-           using TextReader reader = new StreamReader(httpRequest.Body);
-           string text = await reader.ReadToEndAsync();
+    ```csharp
+      public async Task HandleAsync(HttpContext context){
+          HttpRequest httpRequest = context.Request;
+          HttpResponse httpResponse = context.Response;
 
-           JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
-           JsonParser          jParser        = new (parserSettings);
-           WebhookRequest      webhookRequest = jParser.Parse <WebhookRequest>(text);
-           SessionInfo         sessionInfo    = webhookRequest.SessionInfo;
-           string              tag            = webhookRequest.FulfillmentInfo.Tag;
-           sessionInfo.Parameters.TryGetValue(key: "name", value: out var nameParameterValue);
+          using TextReader reader = new StreamReader(httpRequest.Body);
+          string text = await reader.ReadToEndAsync();
 
-           ...
+          JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
+          JsonParser          jParser        = new (parserSettings);
+          WebhookRequest      webhookRequest = jParser.Parse <WebhookRequest>(text);
+          SessionInfo         sessionInfo    = webhookRequest.SessionInfo;
+          string              tag            = webhookRequest.FulfillmentInfo.Tag;
+          sessionInfo.Parameters.TryGetValue(key: "name", value: out var nameParameterValue);
 
-           JsonFormatter formatter = new JsonFormatter(new JsonFormatter.Settings(true));
+          ...
+
+          JsonFormatter formatter = new JsonFormatter(new JsonFormatter.Settings(true));
 
 
-           httpResponse.ContentType = "application/json; charset=UTF-8";
-           httpResponse.Headers.Append(key: "Access-Control-Allow-Methods", value: "GET");
-           httpResponse.Headers.Append(key: "Access-Control-Allow-Headers", value: "Content-Type");
+          httpResponse.ContentType = "application/json; charset=UTF-8";
+          httpResponse.Headers.Append(key: "Access-Control-Allow-Methods", value: "GET");
+          httpResponse.Headers.Append(key: "Access-Control-Allow-Headers", value: "Content-Type");
 
-           // await httpResponse.WriteAsync(response.ToString());
-           await httpResponse.WriteAsync(formatter.Format(response));
-           await httpResponse.Body.FlushAsync();
-       }
-     ```
+          // await httpResponse.WriteAsync(response.ToString());
+          await httpResponse.WriteAsync(formatter.Format(response));
+          await httpResponse.Body.FlushAsync();
+      }
+    ```
 
   - .Net Framework 4.8
 
-     ```csharp
-      public async Task<IHttpActionResult> Post(object sender)
-           {
-                HttpRequest httpRequest = HttpContext.Current.Request;
-               TextReader reader = new StreamReader(httpRequest.InputStream);
-               string text = await reader.ReadToEndAsync();
-    
-               _log.Info($"http request body- WebhookRequest : {text}");
-    
-               JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
-               JsonParser jParser = new JsonParser(parserSettings);
-               WebhookRequest webhookRequest = jParser.Parse<WebhookRequest>(text);
-               SessionInfo sessionInfo = webhookRequest.SessionInfo;
-               string tag = webhookRequest.FulfillmentInfo.Tag;
-               sessionInfo.Parameters.TryGetValue(key: "name", value: out Value nameParameterValue);
-    
-               ...
-    
-               return Json(JsonConvert.DeserializeObject(response.ToString()));
-           }
-     ```
+    ```csharp
+     public async Task<IHttpActionResult> Post(object sender)
+          {
+               HttpRequest httpRequest = HttpContext.Current.Request;
+              TextReader reader = new StreamReader(httpRequest.InputStream);
+              string text = await reader.ReadToEndAsync();
+
+              _log.Info($"http request body- WebhookRequest : {text}");
+
+              JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
+              JsonParser jParser = new JsonParser(parserSettings);
+              WebhookRequest webhookRequest = jParser.Parse<WebhookRequest>(text);
+              SessionInfo sessionInfo = webhookRequest.SessionInfo;
+              string tag = webhookRequest.FulfillmentInfo.Tag;
+              sessionInfo.Parameters.TryGetValue(key: "name", value: out Value nameParameterValue);
+
+              ...
+
+              return Json(JsonConvert.DeserializeObject(response.ToString()));
+          }
+    ```
 
 ##### JSON Example
 
@@ -188,14 +188,13 @@
   "text": "hello",
   "languageCode": "en"
 }
-
 ```
 
-***
+---
 
 #### [WebhookResponse](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.WebhookResponse)
 
-- ```using Google.Apis.Dialogflow.v3.Data```
+- `using Google.Apis.Dialogflow.v3.Data`
 
 ```csharp
 GoogleCloudDialogflowCxV3WebhookResponse response = new GoogleCloudDialogflowCxV3WebhookResponse
@@ -211,7 +210,7 @@ GoogleCloudDialogflowCxV3WebhookResponse response = new GoogleCloudDialogflowCxV
                 };
 ```
 
-- using ``` Google.Cloud.Dialogflow.Cx.V3 ```
+- using `Google.Cloud.Dialogflow.Cx.V3`
 
 ```csharp
 WebhookResponse response = new WebhookResponse
@@ -220,33 +219,33 @@ WebhookResponse response = new WebhookResponse
         };
 ```
 
-***
+---
 
 ##### JSON Example
 
 ```json
 {
-   "fulfillmentResponse": {
-       "mergeBehavior": null,
-       "messages": [],
-       "ETag": null
-   },
-   "pageInfo": null,
-   "payload": null,
-   "sessionInfo": {
-       "parameters": {
-           "security-code": "69420"
-       },
-       "session": null,
-       "ETag": null
-   },
-   "targetFlow": null,
-   "targetPage": null,
-   "ETag": null
+  "fulfillmentResponse": {
+    "mergeBehavior": null,
+    "messages": [],
+    "ETag": null
+  },
+  "pageInfo": null,
+  "payload": null,
+  "sessionInfo": {
+    "parameters": {
+      "security-code": "69420"
+    },
+    "session": null,
+    "ETag": null
+  },
+  "targetFlow": null,
+  "targetPage": null,
+  "ETag": null
 }
 ```
 
-***
+---
 
 ### [Logging](https://cloud.google.com/logging/docs/reference/libraries)
 
@@ -256,7 +255,7 @@ WebhookResponse response = new WebhookResponse
 
 #### [Configuring Longs](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Diagnostics.AspNetCore3/latest#configuration-1)
 
-***
+---
 
 ### [Google.Protobuf.WellKnownTypes](https://protobuf.dev/reference/protobuf/google.protobuf/#value)
 
@@ -270,23 +269,23 @@ WebhookResponse response = new WebhookResponse
 
 - parsing a variable into googles protobuf Value object
 
-     ```csharp
-        string key = fieldObject
-                          .GetProperty("name")
-                          .GetString()?.Trim().ToLower()
-                          .Replace(oldValue: " ", newValue: "-");
+  ```csharp
+     string key = fieldObject
+                       .GetProperty("name")
+                       .GetString()?.Trim().ToLower()
+                       .Replace(oldValue: " ", newValue: "-");
 
-         Value  value = Value.ForString(fieldObject.GetProperty("value").GetString());
+      Value  value = Value.ForString(fieldObject.GetProperty("value").GetString());
 
-        if(!string.IsNullOrEmpty(key)) {
-          response.SessionInfo.Parameters.Add(key: key, value: value);
-        }
-     ```
+     if(!string.IsNullOrEmpty(key)) {
+       response.SessionInfo.Parameters.Add(key: key, value: value);
+     }
+  ```
 
 - deserialize into object
 
   - [JsonFormatter](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.JsonFormatter)
-  
+
     ```csharp
        using Google.Protobuf.JsonFormatter;
 
