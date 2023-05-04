@@ -69,6 +69,77 @@
       public virtual Task<DetectIntentResponse> DetectIntentAsync(DetectIntentRequest request, CallSettings callSettings = null)
     ```
 
+#### [DetectIntentResponse](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.DetectIntentResponse)
+
+```json
+{
+    "responseId": "bda416d2-134c-4bbb-a0a1-37820eb0257e",
+    "queryResult": {
+        "text": "test",
+        "languageCode": "en",
+        "parameters": {
+            "session-id": "a57d22-fbe-afb-ee4-69a8f62b3",
+            "session-url": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/environments/ec5f3114-e5d6-497f-bf92-53723c698230/sessions/a57d22-fbe-afb-ee4-69a8f62b3"
+        },
+        "responseMessages": [
+            {
+                "text": {
+                    "text": [
+                        "When you test me that helps my developers improve my performance."
+                    ],
+                    "allowPlaybackInterruption": true
+                }
+            },
+            {}
+        ],
+        "currentPage": {
+            "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/flows/00000000-0000-0000-0000-000000000000/pages/START_PAGE",
+            "displayName": "Start Page"
+        },
+        "intent": {
+            "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/3a13ea29-83bd-4131-9144-2f511b42fcc2",
+            "displayName": "small_talk.user.testing_agent"
+        },
+        "intentDetectionConfidence": 1,
+        "diagnosticInfo": {
+            "Transition Targets Chain": [
+                {
+                    "TargetFlow": "7bf60f85-19fe-48bd-ac27-2b5db2cde4de"
+                },
+                {
+                    "TargetPage": "END_FLOW"
+                }
+            ],
+            "Session Id": "a57d22-fbe-afb-ee4-69a8f62b3",
+            "Triggered Transition Names": [
+                "807b27e2-59da-4a37-8b1c-c7d109cb816f",
+                "807b27e2-59da-4a37-8b1c-c7d109cb816f"
+            ],
+            "Execution Sequence": [],
+            "Alternative Matched Intents": [
+                {
+                    "Active": true,
+                    "Id": "3a13ea29-83bd-4131-9144-2f511b42fcc2",
+                    "Type": "NLU",
+                    "Score": 1,
+                    "DisplayName": "small_talk.user.testing_agent"
+                }
+            ]
+        },
+        "match": {
+            "intent": {
+                "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/3a13ea29-83bd-4131-9144-2f511b42fcc2",
+                "displayName": "small_talk.user.testing_agent"
+            },
+            "resolvedInput": "test",
+            "matchType": "INTENT",
+            "confidence": 1
+        }
+    },
+    "responseType": "FINAL"
+}
+```
+
 ---
 
 #### [WebhookRequest](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.WebhookRequest#Google_Cloud_Dialogflow_Cx_V3_WebhookRequest__ctor)
