@@ -98,16 +98,30 @@ internal static class CorrelationIdGenerator
 
 # String
 
+## split
+
+```csharp
+string[] separatingStrings = { "https://" };
+string[] words = msg.Split(separatingStrings, System.StringSplitOptions.RemoveEmptyEntries);
+```
 
 ## Regex
 
 ```csharp
+string mystring = "Here are some linked FAQs that might answer that:  \nhttps://dev.veridiancu.org/faq/8107/what-is-an-hsa-health-savings-account and here this \nhttps://dev.veridiancu.org/faq/8108/how-do-i-qualify-for-a-health-savings-account  and here this \nhttps://dev.veridiancu.org/faq/8106/can-i-open-a-cd-on-my-hsa";
 
-   string result = urlPattern.Replace(mystring, delegate(System.Text.RegularExpressions.Match m) {
-                               System.Text.RegularExpressions.Match urlMatch = System.Text.RegularExpressions.Regex.Match(m.Value, @" 
-                                                                                                          (https:\/\/)(.*?)(\s|$)");
-                                                                          return $"~{urlMatch.Value}~";
-                                                                  });
+Regex urlPattern = new Regex(@"(?:(?:\\n|\n|\s\w*)https:\/\/.*?(?:\s|$))", RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace | RegexOptions.IgnoreCase);
+
+ MatchCollection matches = urlPattern.Matches( msg);
+
+string[] stringArray = urlPattern.Split(msg);
+
+string result = urlPattern.Replace(mystring, delegate(Match m)
+                                                         {
+                                                           Match urlMatch = Regex.Match(m.Value, @"(https:\/\/)(.*?)(\s|$)");
+
+                                                                return $"~{urlMatch.Value}~";
+                                                             });
 
    var nn = result.Split('~');
  
