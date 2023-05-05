@@ -1,6 +1,6 @@
 # Quick tips
 
-# Create Unique Ids
+## Create Unique Ids
 
 [library](https://github.com/RobThree/IdGen)
 [generators](https://github.com/pbolduc/FlakeGen/tree/master/src/FlakeGen)
