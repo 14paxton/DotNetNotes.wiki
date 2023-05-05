@@ -108,6 +108,13 @@ string[] words = msg.Split(separatingStrings, System.StringSplitOptions.RemoveEm
 ## Regex
 
 ```csharp
+Regex urlPattern = new Regex(@"(?:(?<=\\n|\n|\s\w*)https:\/\/.*?(?<=\s|$))", RegexOptions.Compiled | RegexOptions.IgnorePatternWhitespace | RegexOptions.IgnoreCase);
+						MatchCollection matches = urlPattern.Matches(message);
+
+						foreach (Match match in matches) { Console.WriteLine(message.Substring(match.Index, match.Length)); }
+```
+
+```csharp
 string mystring = "Here are some linked FAQs that might answer that:  \nhttps://dev.veridiancu.org/faq/8107/what-is-an-hsa-health-savings-account and here this \nhttps://dev.veridiancu.org/faq/8108/how-do-i-qualify-for-a-health-savings-account  and here this \nhttps://dev.veridiancu.org/faq/8106/can-i-open-a-cd-on-my-hsa";
 
 System.Text.RegularExpressions.Regex urlPattern = new System.Text.RegularExpressions.Regex(@"(?:(?:\\n|\n|\s\w*)https:\/\/.*?(?:\s|$))", System.Text.RegularExpressions.RegexOptions.Compiled | System.Text.RegularExpressions.RegexOptions.IgnorePatternWhitespace | System.Text.RegularExpressions.RegexOptions.IgnoreCase);
