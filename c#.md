@@ -96,6 +96,27 @@ internal static class CorrelationIdGenerator
 
 ---
 
+# String
+
+
+## Regex
+
+```csharp
+
+   string result = urlPattern.Replace(mystring, delegate(System.Text.RegularExpressions.Match m) {
+                               System.Text.RegularExpressions.Match urlMatch = System.Text.RegularExpressions.Regex.Match(m.Value, @" 
+                                                                                                          (https:\/\/)(.*?)(\s|$)");
+                                                                          return $"~{urlMatch.Value}~";
+                                                                  });
+
+   var nn = result.Split('~');
+ 
+``` 
+
+
+
+***
+
 # Stream
 
 ```csharp
