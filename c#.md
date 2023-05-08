@@ -96,6 +96,20 @@ internal static class CorrelationIdGenerator
 
 ---
 
+# Looping
+
+## foreach with index
+
+```csharp
+foreach ((string msg, int index) in messageStringList.Select((msg, index) => (msg, index)))
+	{
+		if (!msg.Contains("https:")) continue;
+		interactionResponse.output.content.Add(await BuildResponseWithLinks(msg, index, messageStringList));
+	}
+```
+
+***
+
 # String
 
 ## split
