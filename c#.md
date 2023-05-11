@@ -326,16 +326,59 @@ vtext.com | vzwpix.com
 vmobl.com | vmpix.com
 vtext.com | mypixmessages.com
 
- Mobile carrier | SMS gateway domain | MMS gateway domain  |  |  |  |  |  |  |  
----|---|---|---|---|---|---|---|---|---
- [Alltel](https://en.wikipedia.org/wiki/Alltel)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1) | sms.alltelwireless.com | mms.alltelwireless.com  |  |  |  |  |  |  |  
- [AT&T](https://en.wikipedia.org/wiki/AT%26T_Mobility)[[2]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-ATT-2) | txt.att.net | mms.att.net  |  |  |  |  |  |  |  
- [Boost Mobile](https://en.wikipedia.org/wiki/Boost_Mobile_(United_States))[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1) | sms.myboostmobile.com | myboostmobile.com  |  |  |  |  |  |  |  
- [Consumer Cellular](https://en.wikipedia.org/wiki/Consumer_Cellular)[[3]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-:0-3) | mailmymobile.net | mailmymobile.net  |  |  |  |  |  |  |  
- [Cricket Wireless](https://en.wikipedia.org/wiki/Cricket_Wireless) | mms.cricketwireless.com | mms.cricketwireless.com  |  |  |  |  |  |  |  
- [Google Fi Wireless](https://en.wikipedia.org/wiki/Google_Fi_Wireless)[[4]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Esparza2016-4) | msg.fi.google.com | msg.fi.google.com  |  |  |  |  |  |  |  
- [MetroPCS](https://en.wikipedia.org/wiki/MetroPCS) | mymetropcs.com | mymetropcs.com  |  |  |  |  |  |  |  
- [Republic Wireless](https://en.wikipedia.org/wiki/Republic_Wireless)[[5]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-5) | text.republicwireless.com | na |  |  |  |  |  |  |  
- [Sprint](https://en.wikipedia.org/wiki/Sprint_Corporation)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1) | messaging.sprintpcs.com | pm.sprint.com  |  |  |  |  |  |  |  
-
-
+<div class="divTable">
+    <div class="thead">
+        <div class="row">
+            <div class="header">Mobile carrier</div>
+            <div class="header">SMS gateway domain</div>
+            <div class="header">MMS gateway domain </div>
+        </div>
+    </div>
+    <div class="tbody">
+        <div class="row">
+            <div class="cell">[Alltel](https://en.wikipedia.org/wiki/Alltel)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)</div>
+            <div class="cell">sms.alltelwireless.com</div>
+            <div class="cell">mms.alltelwireless.com </div>
+        </div>
+        <div class="row">
+            <div class="cell">[AT&amp;T](https://en.wikipedia.org/wiki/AT%26T_Mobility)[[2]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-ATT-2)</div>
+            <div class="cell">txt.att.net</div>
+            <div class="cell">mms.att.net </div>
+        </div>
+        <div class="row">
+            <div class="cell">[Boost Mobile](https://en.wikipedia.org/wiki/Boost_Mobile_(United_States))[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)</div>
+            <div class="cell">sms.myboostmobile.com</div>
+            <div class="cell">myboostmobile.com </div>
+        </div>
+        <div class="row">
+            <div class="cell">[Consumer Cellular](https://en.wikipedia.org/wiki/Consumer_Cellular)[[3]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-:0-3)</div>
+            <div class="cell">mailmymobile.net</div>
+            <div class="cell">mailmymobile.net </div>
+        </div>
+        <div class="row">
+            <div class="cell">[Cricket Wireless](https://en.wikipedia.org/wiki/Cricket_Wireless)</div>
+            <div class="cell">mms.cricketwireless.com</div>
+            <div class="cell">mms.cricketwireless.com </div>
+        </div>
+        <div class="row">
+            <div class="cell">[Google Fi Wireless](https://en.wikipedia.org/wiki/Google_Fi_Wireless)[[4]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Esparza2016-4)</div>
+            <div class="cell">msg.fi.google.com</div>
+            <div class="cell">msg.fi.google.com </div>
+        </div>
+        <div class="row">
+            <div class="cell">[MetroPCS](https://en.wikipedia.org/wiki/MetroPCS)</div>
+            <div class="cell">mymetropcs.com</div>
+            <div class="cell">mymetropcs.com </div>
+        </div>
+        <div class="row">
+            <div class="cell">[Republic Wireless](https://en.wikipedia.org/wiki/Republic_Wireless)[[5]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-5)</div>
+            <div class="cell">text.republicwireless.com</div>
+            <div class="cell">na</div>
+        </div>
+        <div class="row">
+            <div class="cell">[Sprint](https://en.wikipedia.org/wiki/Sprint_Corporation)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)</div>
+            <div class="cell">messaging.sprintpcs.com</div>
+            <div class="cell">pm.sprint.com </div>
+        </div>
+    </div>
+</div>
