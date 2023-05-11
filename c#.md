@@ -215,3 +215,144 @@ namespace ConsoleApplication
     }
 }
 ```
+
+***
+
+# Email & SMS
+
+## use GMail as SMTP Server
+
+> GMail accounts can actually be used as an SMTP server, in a manner of speaking. That’s exactly what we need – a way of sending an email to the mobile phone carrier, so they can in turn send a text message to the mobile phone. We send the email to GMail, GMail passes it on to the mobile phone carrier, which turns it into a text message and sends it to our cell phone. Yes, it does involve a few steps, but you can’t argue against the price (free!).
+
+> The SMTP server functionality isn’t exactly available for anyone to get access to – you have to have a GMail account (which is free). Because of this we will need to do a few special things. More on that later though. Let’s see how it’s done.
+
+> Here’s a code snippet on how to do it. First of all, in our Windows App, we need to include the following “using” statements:
+
+```csharp
+using System.Net;
+using System.Net.Mail;
+```
+
+> Somewhere in the body of the program, we need to create a new MailMessage, give it some details, like so:
+
+```csharp
+MailMessage message = new MailMessage();
+message.To.Add("1234567890@txt.bell.ca");
+message.From = new MailAddress("yourgmailaccount@gmail.com", "App"); //See the note afterwards...
+message.Body = "This is your cell phone. How was your day?";
+```
+
+> At this point the email address that the message comes from really doesn’t matter – it won’t show up as GMail will override it when it gets passed on to the mobile phone carrier. The important one to get right is the email address that it is going to be sent to. This depends on your phone number and your mobile carrier. In this case, the phone number is (123)456-7890 and the carrier is Bell. Check out the previously mentioned wikipedia link to see what your carrier specific email address is. If you don’t get this right, the message will most certainly not get through.
+
+> Next, we need to create an SMTP client, and set it up:
+
+```csharp
+SmtpClient smtp = new SmtpClient("smtp.gmail.com");
+smtp.EnableSsl = true;
+smtp.Port = 587;
+smtp.DeliveryMethod = SmtpDeliveryMethod.Network;
+smtp.Credentials = new NetworkCredential("yourgmailaddress@gmail.com", "yourgmailpassword");
+```
+
+> Here we create a new SMTP Client that will connect to the GMail SMTP server. Because we are connecting to a GMail secured server we need to enable SSL, as well as use a particular port – port 587. (There is apparently another port that can be used, but I haven’t heard of anyone getting it to work – port 465). Next, you need to put your own GMail email address where “yourgmailaddress.gmail.com” is, as well as replace “yourgmailpassword” with your actual GMail password.
+
+> After this, there isn’t much you need to do – send the email, like so:
+
+```csharp
+try
+{
+smtp.Send(message);
+
+}
+catch (Exception ex)
+{
+MessageBox.Show(ex.Message);
+}
+```
+
+## SMS 
+
+### sms with email
+
+> Most major carriers offer an email to text service. The program can use email to send an SMS message. For example:
+
+```csharp
+var message = new MailMessage();
+message.From = new MailAddress("sender@foo.bar.com");
+
+message.To.Add(new MailAddress("5551234567@txt.att.net"));//See carrier destinations below
+//message.To.Add(new MailAddress("5551234568@txt.att.net"));
+
+//message.CC.Add(new MailAddress("carboncopy@foo.bar.com"));
+message.Subject = "This is my subject";
+message.Body = "This is the content";
+
+var client = new SmtpClient();
+client.Send(message);
+```
+
+### Carrier destinations
+
+- ATT: Compose a new email and use the recipient's 10-digit wireless phone number, followed by @txt.att.net. For example, 5551234567@txt.att.net.
+- Verizon: Similarly, ##@vtext.com
+- Sprint: ##@messaging.sprintpcs.com
+- TMobile: ##@tmomail.net
+- Virgin Mobile: ##@vmobl.com
+- Nextel: ##@messaging.nextel.com
+- Boost: ##@myboostmobile.com
+- Alltel: ##@message.alltel.com
+-  EE: ##@mms.ee.co.uk (might support send without reply-to)
+
+<html>
+<body>
+<!--StartFragment-->
+
+Mobile carrier | SMS gateway domain | MMS gateway domain
+-- | -- | --
+sms.alltelwireless.com | mms.alltelwireless.com
+txt.att.net | mms.att.net
+sms.myboostmobile.com | myboostmobile.com
+mailmymobile.net | mailmymobile.net
+mms.cricketwireless.com | mms.cricketwireless.com
+msg.fi.google.com | msg.fi.google.com
+mymetropcs.com | mymetropcs.com
+text.republicwireless.com |  
+messaging.sprintpcs.com | pm.sprint.com
+tmomail.net | tmomail.net
+message.ting.com |  
+email.uscc.net | mms.uscc.net
+vtext.com | vzwpix.com
+vmobl.com | vmpix.com
+vtext.com | mypixmessages.com
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+Mobile carrier	SMS gateway domain	MMS gateway domain
+[Alltel](https://en.wikipedia.org/wiki/Alltel)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)	sms.alltelwireless.com	mms.alltelwireless.com
+[AT&T](https://en.wikipedia.org/wiki/AT%26T_Mobility)[[2]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-ATT-2)	txt.att.net	mms.att.net
+[Boost Mobile](https://en.wikipedia.org/wiki/Boost_Mobile_(United_States))[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)	sms.myboostmobile.com	myboostmobile.com
+[Consumer Cellular](https://en.wikipedia.org/wiki/Consumer_Cellular)[[3]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-:0-3)	mailmymobile.net	mailmymobile.net
+[Cricket Wireless](https://en.wikipedia.org/wiki/Cricket_Wireless)	mms.cricketwireless.com	mms.cricketwireless.com
+[Google Fi Wireless](https://en.wikipedia.org/wiki/Google_Fi_Wireless)[[4]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Esparza2016-4)	msg.fi.google.com	msg.fi.google.com
+[MetroPCS](https://en.wikipedia.org/wiki/MetroPCS)	mymetropcs.com	mymetropcs.com
+[Republic Wireless](https://en.wikipedia.org/wiki/Republic_Wireless)[[5]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-5)	text.republicwireless.com	
+[Sprint](https://en.wikipedia.org/wiki/Sprint_Corporation)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)	messaging.sprintpcs.com	pm.sprint.com
+[T-Mobile](https://en.wikipedia.org/wiki/T-Mobile)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)	tmomail.net	tmomail.net
+[Ting](https://en.wikipedia.org/wiki/Ting_Mobile)[[3]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-:0-3)	message.ting.com	
+[U.S. Cellular](https://en.wikipedia.org/wiki/U.S._Cellular)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)	email.uscc.net	mms.uscc.net
+[Verizon Wireless](https://en.wikipedia.org/wiki/Verizon_Wireless)[[6]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Verizon-6)	vtext.com	vzwpix.com
+[Virgin Mobile](https://en.wikipedia.org/wiki/Virgin_Mobile)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)	vmobl.com	vmpix.com
+[XFinity Mobile](https://en.wikipedia.org/wiki/Xfinity#Xfinity_Mobile)[[3]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-:0-3)	vtext.com	mypixmessages.com
+SMS gateway domains for Canadian carriers:
+
+Mobile carrier	SMS gateway domain
+[Bell Canada](https://en.wikipedia.org/wiki/Bell_Canada)[[7]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Bell1-7)	txt.bell.ca
+[Bell MTS](https://en.wikipedia.org/wiki/Bell_MTS)[[8]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-BellMTS1-8)	text.mts.net
+[Fido Solutions](https://en.wikipedia.org/wiki/Fido_Solutions)[[9]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Fido1-9)	fido.ca
+[Freedom Mobile](https://en.wikipedia.org/wiki/Freedom_Mobile)[[10]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Freedom1-10)	txt.freedommobile.ca
+[Koodo Mobile](https://en.wikipedia.org/wiki/Koodo_Mobile)[[11]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Koodo1-11)	msg.telus.com
+[PC Mobile](https://en.wikipedia.org/wiki/PC_Mobile)[[12]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-PcMobile1-12)	mobiletxt.ca
+[Rogers Communications](https://en.wikipedia.org/wiki/Rogers_Communications)[[13]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Rogers1-13)	pcs.rogers.com
+[SaskTel](https://en.wikipedia.org/wiki/SaskTel)[[14]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-SaskTel1-14)	sms.sasktel.com
+[Telus](https://en.wikipedia.org/wiki/Telus)[[15]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Telus1-15)	msg.telus.com
