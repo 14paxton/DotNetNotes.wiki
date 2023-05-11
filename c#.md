@@ -344,15 +344,5 @@ Mobile carrier	SMS gateway domain	MMS gateway domain
 [Verizon Wireless](https://en.wikipedia.org/wiki/Verizon_Wireless)[[6]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Verizon-6)	vtext.com	vzwpix.com
 [Virgin Mobile](https://en.wikipedia.org/wiki/Virgin_Mobile)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)	vmobl.com	vmpix.com
 [XFinity Mobile](https://en.wikipedia.org/wiki/Xfinity#Xfinity_Mobile)[[3]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-:0-3)	vtext.com	mypixmessages.com
-SMS gateway domains for Canadian carriers:
 
-Mobile carrier	SMS gateway domain
-[Bell Canada](https://en.wikipedia.org/wiki/Bell_Canada)[[7]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Bell1-7)	txt.bell.ca
-[Bell MTS](https://en.wikipedia.org/wiki/Bell_MTS)[[8]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-BellMTS1-8)	text.mts.net
-[Fido Solutions](https://en.wikipedia.org/wiki/Fido_Solutions)[[9]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Fido1-9)	fido.ca
-[Freedom Mobile](https://en.wikipedia.org/wiki/Freedom_Mobile)[[10]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Freedom1-10)	txt.freedommobile.ca
-[Koodo Mobile](https://en.wikipedia.org/wiki/Koodo_Mobile)[[11]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Koodo1-11)	msg.telus.com
-[PC Mobile](https://en.wikipedia.org/wiki/PC_Mobile)[[12]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-PcMobile1-12)	mobiletxt.ca
-[Rogers Communications](https://en.wikipedia.org/wiki/Rogers_Communications)[[13]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Rogers1-13)	pcs.rogers.com
-[SaskTel](https://en.wikipedia.org/wiki/SaskTel)[[14]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-SaskTel1-14)	sms.sasktel.com
-[Telus](https://en.wikipedia.org/wiki/Telus)[[15]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Telus1-15)	msg.telus.com
+***
