@@ -110,6 +110,19 @@ foreach ((string msg, int index) in messageStringList.Select((msg, index) => (ms
 
 ***
 
+# Dictionary
+
+## get properties and values of object
+
+```csharp
+Dictionary<string, object> customParams = visitor
+                                             .GetType()
+                                             .GetProperties(BindingFlags.Instance | BindingFlags.Public)
+                                             .ToDictionary(keySelector: prop => prop.Name, elementSelector: prop => prop.GetValue(visitor, index: null));
+```
+
+***
+
 # String
 
 ## split
