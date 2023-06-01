@@ -8,6 +8,126 @@
 
 ## [Authorizing Example](https://github.com/14paxton/GCPAuthorization)
 
+```csharp
+using System.Reflection;
+using Google.Apis.Auth.OAuth2;
+using Google.Cloud.Dialogflow.Cx.V3;
+using Google.Cloud.Iam.Credentials.V1;
+using Grpc.Auth;
+using Grpc.Core;
+using Environment = System.Environment;
+
+string currentDir = Directory.GetCurrentDirectory();
+string path = Path.Combine(new FileInfo(Assembly.GetExecutingAssembly().Location).DirectoryName, "vcu-chat-bot");
+// string[] scopes = { "https://www.googleapis.com/auth/dialogflow", "https://www.googleapis.com/auth/cloud-platform" };
+IReadOnlyList<string> scopes = SessionsClient.DefaultScopes;
+FileStream stream = new(path, FileMode.Open, FileAccess.Read);
+GoogleCredential? credentialAccount = GoogleCredential.FromFile(path);
+GoogleCredential? credentialAccountFromStreamAsync = GoogleCredential.FromStreamAsync(stream, CancellationToken.None).Result;
+
+//MANUALLY SET ENV VAR
+Environment.SetEnvironmentVariable("GOOGLE_APPLICATION_CREDENTIALS", path);
+
+//IAMCredentialsClientBuilder
+//From an ICredential from file
+ICredential credential = GoogleCredential.FromFile(path);
+
+IAMCredentialsClientBuilder iamcredintialFromPathBuilder = new()
+{
+    CredentialsPath = path,
+    Scopes = scopes
+};
+IAMCredentialsClient? iamcredintialFromPath = iamcredintialFromPathBuilder.Build();
+
+IAMCredentialsClientBuilder iamcredintialJsonBuilder = new()
+{
+    JsonCredentials = File.ReadAllText(path),
+    Scopes = scopes
+};
+IAMCredentialsClient iamcredentialsJson = iamcredintialJsonBuilder.BuildAsync().Result;
+
+IAMCredentialsClientBuilder iamcredintialGoogleCredentialsClientBuilder = new()
+{
+    GoogleCredential = credentialAccountFromStreamAsync,
+    Scopes = scopes
+};
+IAMCredentialsClient? iamcredentialGoogleCred = iamcredintialGoogleCredentialsClientBuilder.BuildAsync().Result;
+
+SessionsClientBuilder? sessionsClientBuilderTokenAccess = new()
+{
+    TokenAccessMethod = (s, token) => credential.GetAccessTokenForRequestAsync(s, token)
+};
+
+SessionsClient sessionsClientICred = sessionsClientBuilderTokenAccess.Build();
+
+// SessionsClient sessionsClient = SessionsClient.CreateAsync().Result;
+
+// from file stream
+// GoogleCredential credentialStream;
+// using (FileStream stream = new(path, FileMode.Open, FileAccess.Read))
+// {
+//     credentialStream = GoogleCredential.FromStream(stream)
+//         .CreateScoped(scopes);
+// }
+
+// use default credential
+GoogleCredential credentialDefault = GoogleCredential.GetApplicationDefault();
+ServiceAccountCredential? serviceAccountCredential =
+    credentialDefault.UnderlyingCredential as ServiceAccountCredential;
+SessionsClientBuilder sessionsClientBuilderFromDefault = new()
+{
+    ChannelCredentials = serviceAccountCredential.ToChannelCredentials()
+};
+SessionsClient sessionsClientFromDefault = sessionsClientBuilderFromDefault.Build();
+
+//Authenticate to the service by using Service Account from channel
+GoogleCredential? credentialFromFile = GoogleCredential.FromFile(path).CreateScoped(SessionsClient.DefaultScopes);
+Channel channel = new(SessionsClient.DefaultEndpoint, credentialFromFile.ToChannelCredentials());
+Sessions.SessionsClient sessionsClientFromChannel = new(channel);
+
+//USE SESSION BUILDER
+SessionsClientBuilder sessionsClientBuilderFromCred = new()
+{
+    GoogleCredential = credentialAccount
+};
+SessionsClient sessionsClientFromCred = sessionsClientBuilderFromCred.Build();
+
+// From a path to a JSON file
+SessionsClient? sessionsClientFromeJson = new SessionsClientBuilder
+{
+    CredentialsPath = path
+}.Build();
+
+// From JSON you already have as a string
+string json = File.ReadAllText(path);
+SessionsClient? sessionsClientFromJsonString = new SessionsClientBuilder
+{
+    JsonCredentials = json
+}.Build();
+
+
+DetectIntentRequest request = new()
+{
+    SessionAsSessionName = SessionName.FromProjectLocationAgentSession("project", "global",
+        "agent", "1234session"),
+    QueryParams = new QueryParameters(),
+    QueryInput = new QueryInput(),
+    OutputAudioConfig = new OutputAudioConfig()
+};
+
+request.QueryInput.Text = new TextInput
+{
+    Text = "hello"
+};
+
+request.QueryInput.LanguageCode = "en";
+
+// Make the request
+DetectIntentResponse response = sessionsClientFromCred.DetectIntent(request);
+
+Console.WriteLine(response);
+```
+
 ---
 
 ## [REST API Client Library](https://developers.google.com/api-client-library/dotnet/apis)
