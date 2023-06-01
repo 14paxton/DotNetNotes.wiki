@@ -235,7 +235,7 @@ namespace ConsoleApplication
 
 ```csharp
 string currentDir = Directory.GetCurrentDirectory();
-string path = Path.Combine(new FileInfo(Assembly.GetExecutingAssembly().Location).DirectoryName,
+string path = Path.Combine(new FileInfo(Assembly.GetExecutingAssembly().Location).DirectoryName,"vcu-chat-bot");
 FileStream stream = new(path, FileMode.Open, FileAccess.Read);
 ```
 
