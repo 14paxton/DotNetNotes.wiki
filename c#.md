@@ -231,6 +231,16 @@ namespace ConsoleApplication
 
 ***
 
+# File & Directory
+
+```csharp
+string currentDir = Directory.GetCurrentDirectory();
+string path = Path.Combine(new FileInfo(Assembly.GetExecutingAssembly().Location).DirectoryName,
+FileStream stream = new(path, FileMode.Open, FileAccess.Read);
+```
+
+***
+
 # Email & SMS
 
 ## use GMail as SMTP Server
