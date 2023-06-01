@@ -6,6 +6,10 @@
 
 ---
 
+## [Authorizing Example](https://github.com/14paxton/GCPAuthorization)
+
+---
+
 ## [REST API Client Library](https://developers.google.com/api-client-library/dotnet/apis)
 
 ### [DialogFlowCXV3](<https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest>)
