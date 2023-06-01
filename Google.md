@@ -8,7 +8,7 @@
 
 ## [Authorizing Example](https://github.com/14paxton/GCPAuthorization)
 
-```csharp
+``` csharp
 using System.Reflection;
 using Google.Apis.Auth.OAuth2;
 using Google.Cloud.Dialogflow.Cx.V3;
