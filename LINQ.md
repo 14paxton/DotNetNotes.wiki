@@ -1,3 +1,34 @@
+---
+title:        LINQ
+permalink:    DotNetNotes/LINQ
+category:     DotNetNotes
+parent:       DotNetNotes
+layout:       default
+has_children: false
+share:        true
+shortRepo:
+  - dotnetnotes
+  - default
+---
+
+
+<br/>
+
+<details markdown="block">
+<summary>
+Table of contents
+</summary>
+{: .text-delta }
+1. TOC
+{:toc}
+</details>
+
+<br/>
+
+***
+
+<br/>
+
 # Quick Snips
 
 ## use in foreach
@@ -182,4 +213,3 @@ var c = loggingServiceV2Client
 
 		}
 ```
-

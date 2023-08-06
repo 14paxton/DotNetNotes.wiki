@@ -1,3 +1,34 @@
+---
+title:        Google
+permalink:    DotNetNotes/Google
+category:     DotNetNotes
+parent:       DotNetNotes
+layout:       default
+has_children: false
+share:        true
+shortRepo:
+  - dotnetnotes
+  - default
+---
+
+
+<br/>
+
+<details markdown="block">
+<summary>
+Table of contents
+</summary>
+{: .text-delta }
+1. TOC
+{:toc}
+</details>
+
+<br/>
+
+***
+
+<br/>
+
 # Client Libraries
 
 # [API ExplorerV3](https://developers.google.com/apis-explorer/#p/dialogflow/v3/)
@@ -173,94 +204,94 @@ Console.WriteLine(response);
 
   ```
 
-  - using GoogleCloudGoogle.Cloud.DialogflowGoogle.Cloud.Dialogflow.CxV3
+    - using GoogleCloudGoogle.Cloud.DialogflowGoogle.Cloud.Dialogflow.CxV3
 
-    ```csharp
-        // Create client
-      SessionsClient sessionsClient = SessionsClient.Create();
-      // Initialize request argument(s)
-      DetectIntentRequest request = new DetectIntentRequest
-      {
-          SessionAsSessionName = SessionName.FromProjectLocationAgentSession("[PROJECT]", "[LOCATION]", "[AGENT]", "[SESSION]"),
-          QueryParams = new QueryParameters(),
-          QueryInput = new QueryInput(),
-          OutputAudioConfig = new OutputAudioConfig(),
-      };
-      // Make the request
-      DetectIntentResponse response = sessionsClient.DetectIntent(request);
-
-      //or
-      public virtual Task<DetectIntentResponse> DetectIntentAsync(DetectIntentRequest request, CallSettings callSettings = null)
-    ```
+      ```csharp
+          // Create client
+        SessionsClient sessionsClient = SessionsClient.Create();
+        // Initialize request argument(s)
+        DetectIntentRequest request = new DetectIntentRequest
+        {
+            SessionAsSessionName = SessionName.FromProjectLocationAgentSession("[PROJECT]", "[LOCATION]", "[AGENT]", "[SESSION]"),
+            QueryParams = new QueryParameters(),
+            QueryInput = new QueryInput(),
+            OutputAudioConfig = new OutputAudioConfig(),
+        };
+        // Make the request
+        DetectIntentResponse response = sessionsClient.DetectIntent(request);
+  
+        //or
+        public virtual Task<DetectIntentResponse> DetectIntentAsync(DetectIntentRequest request, CallSettings callSettings = null)
+      ```
 
 #### [DetectIntentResponse](https://cloud.google.com/dotnet/docs/reference/Google.Cloud.Dialogflow.Cx.V3/latest/Google.Cloud.Dialogflow.Cx.V3.DetectIntentResponse)
 
 ```json
 {
-    "responseId": "bda416d2-134c-4bbb-a0a1-37820eb0257e",
-    "queryResult": {
-        "text": "test",
-        "languageCode": "en",
-        "parameters": {
-            "session-id": "a57d22-fbe-afb-ee4-69a8f62b3",
-            "session-url": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/environments/ec5f3114-e5d6-497f-bf92-53723c698230/sessions/a57d22-fbe-afb-ee4-69a8f62b3"
-        },
-        "responseMessages": [
-            {
-                "text": {
-                    "text": [
-                        "When you test me that helps my developers improve my performance."
-                    ],
-                    "allowPlaybackInterruption": true
-                }
-            },
-            {}
-        ],
-        "currentPage": {
-            "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/flows/00000000-0000-0000-0000-000000000000/pages/START_PAGE",
-            "displayName": "Start Page"
-        },
-        "intent": {
-            "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/3a13ea29-83bd-4131-9144-2f511b42fcc2",
-            "displayName": "small_talk.user.testing_agent"
-        },
-        "intentDetectionConfidence": 1,
-        "diagnosticInfo": {
-            "Transition Targets Chain": [
-                {
-                    "TargetFlow": "7bf60f85-19fe-48bd-ac27-2b5db2cde4de"
-                },
-                {
-                    "TargetPage": "END_FLOW"
-                }
-            ],
-            "Session Id": "a57d22-fbe-afb-ee4-69a8f62b3",
-            "Triggered Transition Names": [
-                "807b27e2-59da-4a37-8b1c-c7d109cb816f",
-                "807b27e2-59da-4a37-8b1c-c7d109cb816f"
-            ],
-            "Execution Sequence": [],
-            "Alternative Matched Intents": [
-                {
-                    "Active": true,
-                    "Id": "3a13ea29-83bd-4131-9144-2f511b42fcc2",
-                    "Type": "NLU",
-                    "Score": 1,
-                    "DisplayName": "small_talk.user.testing_agent"
-                }
-            ]
-        },
-        "match": {
-            "intent": {
-                "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/3a13ea29-83bd-4131-9144-2f511b42fcc2",
-                "displayName": "small_talk.user.testing_agent"
-            },
-            "resolvedInput": "test",
-            "matchType": "INTENT",
-            "confidence": 1
-        }
+  "responseId": "bda416d2-134c-4bbb-a0a1-37820eb0257e",
+  "queryResult": {
+    "text": "test",
+    "languageCode": "en",
+    "parameters": {
+      "session-id": "a57d22-fbe-afb-ee4-69a8f62b3",
+      "session-url": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/environments/ec5f3114-e5d6-497f-bf92-53723c698230/sessions/a57d22-fbe-afb-ee4-69a8f62b3"
     },
-    "responseType": "FINAL"
+    "responseMessages": [
+      {
+        "text": {
+          "text": [
+            "When you test me that helps my developers improve my performance."
+          ],
+          "allowPlaybackInterruption": true
+        }
+      },
+      {}
+    ],
+    "currentPage": {
+      "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/flows/00000000-0000-0000-0000-000000000000/pages/START_PAGE",
+      "displayName": "Start Page"
+    },
+    "intent": {
+      "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/3a13ea29-83bd-4131-9144-2f511b42fcc2",
+      "displayName": "small_talk.user.testing_agent"
+    },
+    "intentDetectionConfidence": 1,
+    "diagnosticInfo": {
+      "Transition Targets Chain": [
+        {
+          "TargetFlow": "7bf60f85-19fe-48bd-ac27-2b5db2cde4de"
+        },
+        {
+          "TargetPage": "END_FLOW"
+        }
+      ],
+      "Session Id": "a57d22-fbe-afb-ee4-69a8f62b3",
+      "Triggered Transition Names": [
+        "807b27e2-59da-4a37-8b1c-c7d109cb816f",
+        "807b27e2-59da-4a37-8b1c-c7d109cb816f"
+      ],
+      "Execution Sequence": [],
+      "Alternative Matched Intents": [
+        {
+          "Active": true,
+          "Id": "3a13ea29-83bd-4131-9144-2f511b42fcc2",
+          "Type": "NLU",
+          "Score": 1,
+          "DisplayName": "small_talk.user.testing_agent"
+        }
+      ]
+    },
+    "match": {
+      "intent": {
+        "name": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/intents/3a13ea29-83bd-4131-9144-2f511b42fcc2",
+        "displayName": "small_talk.user.testing_agent"
+      },
+      "resolvedInput": "test",
+      "matchType": "INTENT",
+      "confidence": 1
+    }
+  },
+  "responseType": "FINAL"
 }
 ```
 
@@ -270,61 +301,61 @@ Console.WriteLine(response);
 
 - Get WebhookRequest , From DialogFlowCX request call
 
-  - .Net Core 6
+    - .Net Core 6
 
-    ```csharp
-      public async Task HandleAsync(HttpContext context){
-          HttpRequest httpRequest = context.Request;
-          HttpResponse httpResponse = context.Response;
+      ```csharp
+        public async Task HandleAsync(HttpContext context){
+            HttpRequest httpRequest = context.Request;
+            HttpResponse httpResponse = context.Response;
+  
+            using TextReader reader = new StreamReader(httpRequest.Body);
+            string text = await reader.ReadToEndAsync();
+  
+            JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
+            JsonParser          jParser        = new (parserSettings);
+            WebhookRequest      webhookRequest = jParser.Parse <WebhookRequest>(text);
+            SessionInfo         sessionInfo    = webhookRequest.SessionInfo;
+            string              tag            = webhookRequest.FulfillmentInfo.Tag;
+            sessionInfo.Parameters.TryGetValue(key: "name", value: out var nameParameterValue);
+  
+            ...
+  
+            JsonFormatter formatter = new JsonFormatter(new JsonFormatter.Settings(true));
+  
+  
+            httpResponse.ContentType = "application/json; charset=UTF-8";
+            httpResponse.Headers.Append(key: "Access-Control-Allow-Methods", value: "GET");
+            httpResponse.Headers.Append(key: "Access-Control-Allow-Headers", value: "Content-Type");
+  
+            // await httpResponse.WriteAsync(response.ToString());
+            await httpResponse.WriteAsync(formatter.Format(response));
+            await httpResponse.Body.FlushAsync();
+        }
+      ```
 
-          using TextReader reader = new StreamReader(httpRequest.Body);
-          string text = await reader.ReadToEndAsync();
+    - .Net Framework 4.8
 
-          JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
-          JsonParser          jParser        = new (parserSettings);
-          WebhookRequest      webhookRequest = jParser.Parse <WebhookRequest>(text);
-          SessionInfo         sessionInfo    = webhookRequest.SessionInfo;
-          string              tag            = webhookRequest.FulfillmentInfo.Tag;
-          sessionInfo.Parameters.TryGetValue(key: "name", value: out var nameParameterValue);
-
-          ...
-
-          JsonFormatter formatter = new JsonFormatter(new JsonFormatter.Settings(true));
-
-
-          httpResponse.ContentType = "application/json; charset=UTF-8";
-          httpResponse.Headers.Append(key: "Access-Control-Allow-Methods", value: "GET");
-          httpResponse.Headers.Append(key: "Access-Control-Allow-Headers", value: "Content-Type");
-
-          // await httpResponse.WriteAsync(response.ToString());
-          await httpResponse.WriteAsync(formatter.Format(response));
-          await httpResponse.Body.FlushAsync();
-      }
-    ```
-
-  - .Net Framework 4.8
-
-    ```csharp
-     public async Task<IHttpActionResult> Post(object sender)
-          {
-               HttpRequest httpRequest = HttpContext.Current.Request;
-              TextReader reader = new StreamReader(httpRequest.InputStream);
-              string text = await reader.ReadToEndAsync();
-
-              _log.Info($"http request body- WebhookRequest : {text}");
-
-              JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
-              JsonParser jParser = new JsonParser(parserSettings);
-              WebhookRequest webhookRequest = jParser.Parse<WebhookRequest>(text);
-              SessionInfo sessionInfo = webhookRequest.SessionInfo;
-              string tag = webhookRequest.FulfillmentInfo.Tag;
-              sessionInfo.Parameters.TryGetValue(key: "name", value: out Value nameParameterValue);
-
-              ...
-
-              return Json(JsonConvert.DeserializeObject(response.ToString()));
-          }
-    ```
+      ```csharp
+       public async Task<IHttpActionResult> Post(object sender)
+            {
+                 HttpRequest httpRequest = HttpContext.Current.Request;
+                TextReader reader = new StreamReader(httpRequest.InputStream);
+                string text = await reader.ReadToEndAsync();
+  
+                _log.Info($"http request body- WebhookRequest : {text}");
+  
+                JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
+                JsonParser jParser = new JsonParser(parserSettings);
+                WebhookRequest webhookRequest = jParser.Parse<WebhookRequest>(text);
+                SessionInfo sessionInfo = webhookRequest.SessionInfo;
+                string tag = webhookRequest.FulfillmentInfo.Tag;
+                sessionInfo.Parameters.TryGetValue(key: "name", value: out Value nameParameterValue);
+  
+                ...
+  
+                return Json(JsonConvert.DeserializeObject(response.ToString()));
+            }
+      ```
 
 ##### JSON Example
 
@@ -337,9 +368,13 @@ Console.WriteLine(response);
   },
   "sessionInfo": {
     "session": "projects/vcu-virtual-assistant-bot/locations/global/agents/8ec51540-2933-43d6-aad5-355545059bfe/sessions/ffd700-fa3-4dc-d35-231249af3",
-    "parameters": { "name": "rusty" }
+    "parameters": {
+      "name": "rusty"
+    }
   },
-  "fulfillmentInfo": { "tag": "comm100-customfields" },
+  "fulfillmentInfo": {
+    "tag": "comm100-customfields"
+  },
   "triggerEvent": "initiate-bot-event",
   "languageCode": "en"
 }
@@ -369,12 +404,18 @@ Console.WriteLine(response);
       }
     }
   },
-  "fulfillmentInfo": { "tag": "comm100-customfields" },
+  "fulfillmentInfo": {
+    "tag": "comm100-customfields"
+  },
   "messages": [
     {
       "text": {
-        "text": ["Greetings! How can I assist?"],
-        "redactedText": ["Greetings! How can I assist?"]
+        "text": [
+          "Greetings! How can I assist?"
+        ],
+        "redactedText": [
+          "Greetings! How can I assist?"
+        ]
       },
       "responseType": "HANDLER_PROMPT",
       "source": "VIRTUAL_AGENT"
@@ -479,21 +520,21 @@ WebhookResponse response = new WebhookResponse
 
 - deserialize into object
 
-  - [JsonFormatter](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.JsonFormatter)
+    - [JsonFormatter](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.JsonFormatter)
 
-    ```csharp
-       using Google.Protobuf.JsonFormatter;
+      ```csharp
+         using Google.Protobuf.JsonFormatter;
+  
+        JsonFormatter formatter = new JsonFormatter(new JsonFormatter.Settings(true));
+         string jsonString = formatter.Format(testMessage);
+      ```
 
-      JsonFormatter formatter = new JsonFormatter(new JsonFormatter.Settings(true));
-       string jsonString = formatter.Format(testMessage);
-    ```
+    - [JsonParser](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.JsonParser)
 
-  - [JsonParser](https://cloud.google.com/dotnet/docs/reference/Google.Protobuf/latest/Google.Protobuf.JsonParser)
-
-    ```csharp
-        using Google.Protobuf.JsonParser;
-
-            JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
-            JsonParser jParser = new JsonParser(parserSettings);
-            WebhookRequest webhookRequest = jParser.Parse<WebhookRequest>(text);
-    ```
+      ```csharp
+          using Google.Protobuf.JsonParser;
+  
+              JsonParser.Settings parserSettings = JsonParser.Settings.Default.WithIgnoreUnknownFields(true);
+              JsonParser jParser = new JsonParser(parserSettings);
+              WebhookRequest webhookRequest = jParser.Parse<WebhookRequest>(text);
+      ```

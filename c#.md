@@ -1,3 +1,34 @@
+---
+title:        c#
+permalink:    DotNetNotes/c#
+category:     DotNetNotes
+parent:       DotNetNotes
+layout:       default
+has_children: false
+share:        true
+shortRepo:
+  - dotnetnotes
+  - default
+---
+
+
+<br/>
+
+<details markdown="block">
+<summary>
+Table of contents
+</summary>
+{: .text-delta }
+1. TOC
+{:toc}
+</details>
+
+<br/>
+
+***
+
+<br/>
+
 # Quick tips
 
 ## Create Unique Ids
@@ -160,8 +191,6 @@ string[] stringArray = urlPattern.Split(msg);
  
 ``` 
 
-
-
 ***
 
 # Stream
@@ -265,7 +294,8 @@ message.From = new MailAddress("yourgmailaccount@gmail.com", "App"); //See the n
 message.Body = "This is your cell phone. How was your day?";
 ```
 
-> At this point the email address that the message comes from really doesn’t matter – it won’t show up as GMail will override it when it gets passed on to the mobile phone carrier. The important one to get right is the email address that it is going to be sent to. This depends on your phone number and your mobile carrier. In this case, the phone number is (123)456-7890 and the carrier is Bell. Check out the previously mentioned wikipedia link to see what your carrier specific email address is. If you don’t get this right, the message will most certainly not get through.
+> At this point the email address that the message comes from really doesn’t matter – it won’t show up as GMail will override it when it gets passed on to the mobile phone carrier. The important one to get right is the email address that it is going to be sent to. This depends on your phone number and your mobile carrier. In this case, the phone number is (123)456-7890 and the carrier is Bell. Check out the previously mentioned wikipedia link to see what your carrier specific email address is.
+> If you don’t get this right, the message will most certainly not get through.
 
 > Next, we need to create an SMTP client, and set it up:
 
@@ -293,7 +323,7 @@ MessageBox.Show(ex.Message);
 }
 ```
 
-## SMS 
+## SMS
 
 ### sms with email
 
@@ -324,40 +354,36 @@ client.Send(message);
 - Nextel: ##@messaging.nextel.com
 - Boost: ##@myboostmobile.com
 - Alltel: ##@message.alltel.com
--  EE: ##@mms.ee.co.uk (might support send without reply-to)
-
+- EE: ##@mms.ee.co.uk (might support send without reply-to)
 
 <html>
 <body>
 <!--StartFragment--><br class="Apple-interchange-newline">
 
-Mobile carrier | SMS gateway domain | MMS gateway domain
--- | -- | --
-sms.alltelwireless.com | mms.alltelwireless.com
-txt.att.net | mms.att.net
-sms.myboostmobile.com | myboostmobile.com
-mailmymobile.net | mailmymobile.net
-mms.cricketwireless.com | mms.cricketwireless.com
-msg.fi.google.com | msg.fi.google.com
-mymetropcs.com | mymetropcs.com
-text.republicwireless.com |  
-messaging.sprintpcs.com | pm.sprint.com
-tmomail.net | tmomail.net
-message.ting.com |  
-email.uscc.net | mms.uscc.net
-vtext.com | vzwpix.com
-vmobl.com | vmpix.com
-vtext.com | mypixmessages.com
+ Mobile carrier            | SMS gateway domain      | MMS gateway domain 
+---------------------------|-------------------------|--------------------
+ sms.alltelwireless.com    | mms.alltelwireless.com  
+ txt.att.net               | mms.att.net             
+ sms.myboostmobile.com     | myboostmobile.com       
+ mailmymobile.net          | mailmymobile.net        
+ mms.cricketwireless.com   | mms.cricketwireless.com 
+ msg.fi.google.com         | msg.fi.google.com       
+ mymetropcs.com            | mymetropcs.com          
+ text.republicwireless.com | messaging.sprintpcs.com | pm.sprint.com      
+ tmomail.net               | tmomail.net             
+ message.ting.com          | email.uscc.net          | mms.uscc.net       
+ vtext.com                 | vzwpix.com              
+ vmobl.com                 | vmpix.com               
+ vtext.com                 | mypixmessages.com       
 
-| Mobile carrier                                                                                                                                 | SMS gateway domain        | MMS gateway domain       |
-|------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------|--------------------------|
-| [Alltel](https://en.wikipedia.org/wiki/Alltel)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)                             | sms.alltelwireless.com    | mms.alltelwireless.com   |
-| [AT&T](https://en.wikipedia.org/wiki/AT%26T_Mobility)[[2]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-ATT-2)                          | txt.att.net               | mms.att.net              |
-| [Boost Mobile](https://en.wikipedia.org/wiki/Boost_Mobile_(United_States))[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1) | sms.myboostmobile.com     | myboostmobile.com        |
-| [Consumer Cellular](https://en.wikipedia.org/wiki/Consumer_Cellular)[[3]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-:0-3)            | mailmymobile.net          | mailmymobile.net         |
-| [Cricket Wireless](https://en.wikipedia.org/wiki/Cricket_Wireless)                                                                             | mms.cricketwireless.com   | mms.cricketwireless.com  |
-| [Google Fi Wireless](https://en.wikipedia.org/wiki/Google_Fi_Wireless)[[4]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Esparza2016-4) | msg.fi.google.com         | msg.fi.google.com        |
-| [MetroPCS](https://en.wikipedia.org/wiki/MetroPCS)                                                                                             | mymetropcs.com            | mymetropcs.com           |
-| [Republic Wireless](https://en.wikipedia.org/wiki/Republic_Wireless)[[5]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-5)               | text.republicwireless.com | na                       |
-| [Sprint](https://en.wikipedia.org/wiki/Sprint_Corporation)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)                 | messaging.sprintpcs.com   | pm.sprint.com            |
-
+| Mobile carrier                                                                                                                                 | SMS gateway domain        | MMS gateway domain      |
+|------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------|-------------------------|
+| [Alltel](https://en.wikipedia.org/wiki/Alltel)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)                             | sms.alltelwireless.com    | mms.alltelwireless.com  |
+| [AT&T](https://en.wikipedia.org/wiki/AT%26T_Mobility)[[2]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-ATT-2)                          | txt.att.net               | mms.att.net             |
+| [Boost Mobile](https://en.wikipedia.org/wiki/Boost_Mobile_(United_States))[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1) | sms.myboostmobile.com     | myboostmobile.com       |
+| [Consumer Cellular](https://en.wikipedia.org/wiki/Consumer_Cellular)[[3]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-:0-3)            | mailmymobile.net          | mailmymobile.net        |
+| [Cricket Wireless](https://en.wikipedia.org/wiki/Cricket_Wireless)                                                                             | mms.cricketwireless.com   | mms.cricketwireless.com |
+| [Google Fi Wireless](https://en.wikipedia.org/wiki/Google_Fi_Wireless)[[4]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Esparza2016-4) | msg.fi.google.com         | msg.fi.google.com       |
+| [MetroPCS](https://en.wikipedia.org/wiki/MetroPCS)                                                                                             | mymetropcs.com            | mymetropcs.com          |
+| [Republic Wireless](https://en.wikipedia.org/wiki/Republic_Wireless)[[5]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-5)               | text.republicwireless.com | na                      |
+| [Sprint](https://en.wikipedia.org/wiki/Sprint_Corporation)[[1]](https://en.wikipedia.org/wiki/SMS_gateway#cite_note-Pot2016-1)                 | messaging.sprintpcs.com   | pm.sprint.com           |
